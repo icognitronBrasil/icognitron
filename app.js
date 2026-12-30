@@ -167,6 +167,7 @@ signupForm.addEventListener("submit", async (e) => {
       },
       body: JSON.stringify({
         _subject: `Novo contato CleanControl - ${nome}`,
+        _captcha: "false",
         Nome: nome,
         Empresa: empresa || "Não informada",
         WhatsApp: whatsapp,
@@ -238,6 +239,7 @@ if (feedbackForm) {
         },
         body: JSON.stringify({
           _subject: `Feedback CleanControl (${nota}/5) - ${nome}`,
+          _captcha: "false",
           Nome: nome,
           Avaliacao: `${nota} de 5 estrelas`,
           Feedback: comentario
