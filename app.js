@@ -183,12 +183,7 @@ signupForm.addEventListener("submit", async (e) => {
       showFeedback("Não foi possível enviar no momento. Tente novamente em instantes.", false);
     }
   } catch (err) {
-    const subject = encodeURIComponent(`Mais informações CleanControl - ${nome}`);
-    const body = encodeURIComponent(
-      `Nome: ${nome}\nEmpresa: ${empresa || "Não informada"}\nWhatsApp: ${whatsapp}\nE-mail: ${email}\nMensagem: ${mensagem || "Sem mensagem adicional"}`
-    );
-    window.location.href = `mailto:icognitron@gmail.com?subject=${subject}&body=${body}`;
-    showFeedback("Abrimos seu aplicativo de e-mail para concluir o envio para icognitron@gmail.com.");
+    showFeedback("Não foi possível enviar no momento. Verifique sua conexão e tente novamente.", false);
   } finally {
     if (submitBtn) {
       submitBtn.disabled = false;
@@ -261,12 +256,9 @@ if (feedbackForm) {
         throw new Error("Falha no envio");
       }
     } catch (err) {
-      const subject = encodeURIComponent(`Feedback CleanControl (${nota}/5) - ${nome}`);
-      const body = encodeURIComponent(`Nome: ${nome}\nNota: ${nota}/5 estrelas\nFeedback:\n${comentario}`);
-      window.location.href = `mailto:icognitron@gmail.com?subject=${subject}&body=${body}`;
-      fbStatus.classList.remove("hidden");
-      fbStatus.classList.add("bg-emerald-500/15", "text-emerald-300", "border", "border-emerald-500/30");
-      fbStatus.textContent = "Abrimos seu aplicativo de e-mail para concluir o envio do feedback.";
+      fbStatus.classList.remove("hidden", "bg-emerald-500/15", "text-emerald-300", "border-emerald-500/30");
+      fbStatus.classList.add("bg-rose-500/15", "text-rose-300", "border", "border-rose-500/30");
+      fbStatus.textContent = "Não foi possível enviar o feedback no momento. Verifique sua conexão e tente novamente.";
     } finally {
       if (fbSubmitBtn) {
         fbSubmitBtn.disabled = false;
