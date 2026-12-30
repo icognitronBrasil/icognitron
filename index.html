@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iCognitron | CleanControl — Gestão Inteligente para Higienização e Lavanderia de Tapetes</title>
+  <meta name="description" content="Conheça o CleanControl da iCognitron: orçamentos em segundos, cálculo de deslocamento por CEP, Kanban de tapetes, agenda, CRM e financeiro completo." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              dark: '#07070B',
+              card: '#111119',
+              purple: '#A855F7',
+              cyan: '#06B6D4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #07070B; color: #F8FAFC; }
+    .gradient-text {
+      background: linear-gradient(135deg, #C084FC 0%, #22D3EE 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gradient-border {
+      position: relative;
+      background: #111119;
+    }
+    .gradient-border::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(168,85,247,0.45), rgba(6,182,212,0.45));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .glow-bg {
+      background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.16), rgba(6, 182, 212, 0.08) 40%, transparent 70%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#07070B]/80 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <img src="./assets/logo-icognitron.jpg" alt="Logo iCognitron" class="h-10 w-10 rounded-lg object-cover border border-purple-500/30" />
+        <span class="text-xl font-extrabold tracking-tight">i<span class="gradient-text">Cognitron</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#para-que-serve" class="hover:text-cyan-400 transition">Para que serve</a>
+        <a href="#tour-sistema" class="hover:text-cyan-400 transition">Tour pelo App</a>
+        <a href="#modulos" class="hover:text-cyan-400 transition">Módulos</a>
+        <a href="#feedback" class="hover:text-cyan-400 transition">Feedback</a>
+        <a href="#cadastro" class="hover:text-cyan-400 transition">Mais Informações</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="https://icognitronbrasil.github.io/CleanControl/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg text-sm font-semibold bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white shadow-lg shadow-purple-500/20 transition">
+          Começar Agora
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 glow-bg overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-purple-500/40 text-xs font-semibold text-slate-200">
+            <span class="h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            <span class="text-sm font-extrabold tracking-wide gradient-text">CleanControl</span> <span class="text-slate-400">by iCognitron</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+            Gestão inteligente para empresas de <span class="gradient-text">higienização e tapetes</span>
+          </h1>
+          <p class="text-lg text-slate-300 leading-relaxed">
+            Chega de planilhas e anotações perdidas. Com o <span class="font-extrabold gradient-text">CleanControl</span>, você gera orçamentos profissionais em PDF e WhatsApp, calcula deslocamento automático por CEP, controla tapetes em Kanban e acompanha todo o financeiro em tempo real.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="#cadastro" class="inline-flex justify-center items-center px-6 py-3.5 rounded-xl font-bold bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white shadow-xl shadow-cyan-500/20 transition">
+              Quero Mais Informações
+            </a>
+            <a href="#tour-sistema" class="inline-flex justify-center items-center px-6 py-3.5 rounded-xl font-semibold bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 transition">
+              Ver Telas do Sistema
+            </a>
+          </div>
+          <div class="pt-4 flex flex-wrap items-center gap-6 text-xs text-slate-400">
+            <span class="flex items-center gap-1.5">✓ Orçamentos por m² ou unitário</span>
+            <span class="flex items-center gap-1.5">✓ Kanban de Tapetes</span>
+            <span class="flex items-center gap-1.5">✓ Envio direto no WhatsApp</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex justify-center">
+          <div class="gradient-border rounded-2xl p-2 shadow-2xl shadow-purple-900/30 w-fit max-w-full">
+            <video controls playsinline preload="metadata" class="rounded-xl max-h-[420px] lg:max-h-[480px] w-auto max-w-full block border border-white/10 bg-black">
+              <source src="./assets/videos/intro-cleancontrol.mp4#t=0.1" type="video/mp4" />
+              Seu navegador não suporta a reprodução de vídeos MP4.
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Para que serve -->
+  <section id="para-que-serve" class="py-20 border-t border-white/10 bg-[#0A0A10]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">Para que serve o <span class="gradient-text">CleanControl</span>?</h2>
+        <p class="text-slate-400 text-lg">
+          Desenvolvido especialmente para a rotina de quem trabalha com lavagem de estofados, impermeabilização, higienização e lavanderia de tapetes.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="gradient-border rounded-2xl p-6 space-y-3 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl hover:shadow-purple-500/10">
+          <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 font-bold text-xl">1</div>
+          <h3 class="text-lg font-bold">Orçamentos em Segundos</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Tabela de preços integrada por m² ou valor unitário. Gere PDF profissional e envie por WhatsApp, E-mail ou Instagram com 1 clique.</p>
+        </div>
+
+        <div class="gradient-border rounded-2xl p-6 space-y-3 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/10">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-bold text-xl">2</div>
+          <h3 class="text-lg font-bold">Deslocamento por CEP</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">O sistema calcula a distância do CEP do cliente até sua empresa, aplica o raio grátis e sugere o valor do deslocamento automaticamente.</p>
+        </div>
+
+        <div class="gradient-border rounded-2xl p-6 space-y-3 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl hover:shadow-purple-500/10">
+          <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 font-bold text-xl">3</div>
+          <h3 class="text-lg font-bold">Kanban de Tapetes</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Nunca mais perca o prazo de um tapete. Acompanhe cada peça da Fila de Coleta até Lavagem, Secagem e Entrega.</p>
+        </div>
+
+        <div class="gradient-border rounded-2xl p-6 space-y-3 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/10">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-bold text-xl">4</div>
+          <h3 class="text-lg font-bold">Financeiro & Agenda</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Controle receitas, despesas, recibos de execução parcial ou total e organize a agenda da sua equipe por Dia, Semana ou Mês.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tour pelo Sistema (Vídeos Reais dos Módulos) -->
+  <section id="tour-sistema" class="py-20 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">Veja o <span class="gradient-text">CleanControl</span> em ação</h2>
+        <p class="text-slate-400">Selecione qualquer um dos 16 módulos abaixo para assistir ao vídeo demonstrativo do sistema funcionando na prática.</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2 mb-8 p-2.5 rounded-2xl bg-white/[0.03] border border-white/10" id="tour-tabs">
+        <button data-tab="dashboard" class="tab-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gradient-to-r from-purple-600 to-cyan-500 text-white transition">01. Dashboard</button>
+        <button data-tab="crm" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">02. CRM & Leads</button>
+        <button data-tab="clientes" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">03. Clientes</button>
+        <button data-tab="orcamentos" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">04. Orçamentos</button>
+        <button data-tab="agenda" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">05. Agenda</button>
+        <button data-tab="tapetes" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">06. Kanban Tapetes</button>
+        <button data-tab="financeiro" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">07. Financeiro</button>
+        <button data-tab="relatorios" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">08. Relatórios</button>
+        <button data-tab="equipe" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">09. Equipe</button>
+        <button data-tab="frota" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">10. Frota</button>
+        <button data-tab="equipamentos" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">11. Equipamentos</button>
+        <button data-tab="estoque" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">12. Estoque</button>
+        <button data-tab="fornecedores" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">13. Fornecedores</button>
+        <button data-tab="ajuda" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">14. Ajuda</button>
+        <button data-tab="configuracoes" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">15. Configurações</button>
+        <button data-tab="auditoria" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">16. Auditoria</button>
+      </div>
+
+      <div class="gradient-border rounded-2xl p-3 sm:p-5 bg-[#111119]">
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-2">
+          <div>
+            <h3 id="tour-title" class="text-xl font-bold text-white">01. Dashboard Executivo</h3>
+            <p id="tour-desc" class="text-sm text-slate-400">Visão imediata de vendas, serviços agendados, orçamentos pendentes, receitas e despesas.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full self-start sm:self-auto">
+            ▶ Vídeo Demonstrativo
+          </span>
+        </div>
+        <video id="tour-video" class="w-full rounded-xl border border-white/10 shadow-2xl bg-black" controls autoplay muted playsinline poster="./assets/screenshot_dashboard.png">
+          <source src="./assets/videos/01-dashboard.webm" type="video/webm" />
+          Seu navegador não suporta a reprodução de vídeos WebM.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- Todos os Módulos -->
+  <section id="modulos" class="py-20 border-t border-white/10 bg-[#0A0A10]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">Tudo o que sua empresa precisa em <span class="gradient-text">um só lugar</span></h2>
+        <p class="text-slate-400">Além de vendas e agenda, o <span class="font-extrabold gradient-text">CleanControl</span> gerencia toda a retaguarda operacional.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="p-6 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-cyan-500/40 hover:-translate-y-0.5 transition-all duration-300">
+          <h4 class="font-bold text-cyan-300 mb-1.5">Clientes & Histórico</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">Cadastro completo com telefone, @ de redes sociais, CEP e histórico de todos os atendimentos.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-purple-500/40 hover:-translate-y-0.5 transition-all duration-300">
+          <h4 class="font-bold text-purple-300 mb-1.5">Templates do WhatsApp</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">Mensagens padronizadas para envio de orçamentos, confirmações de agenda e pós-venda.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-cyan-500/40 hover:-translate-y-0.5 transition-all duration-300">
+          <h4 class="font-bold text-cyan-300 mb-1.5">Equipe & Técnicos</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">Controle de colaboradores e atribuição direta de técnicos aos serviços agendados.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-purple-500/40 hover:-translate-y-0.5 transition-all duration-300">
+          <h4 class="font-bold text-purple-300 mb-1.5">Frota & Equipamentos</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">Gestão de veículos, extratoras e equipamentos utilizados pela sua operação.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-cyan-500/40 hover:-translate-y-0.5 transition-all duration-300">
+          <h4 class="font-bold text-cyan-300 mb-1.5">Estoque & Fornecedores</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">Acompanhe produtos químicos, impermeabilizantes e fornecedores sem surpresas.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-purple-500/40 hover:-translate-y-0.5 transition-all duration-300">
+          <h4 class="font-bold text-purple-300 mb-1.5">Relatórios & Auditoria</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">Relatórios gerenciais e registro de auditoria para total segurança dos seus dados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Área Exclusiva de Feedback do Aplicativo -->
+  <section id="feedback" class="py-20 border-t border-white/10">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-xs font-semibold text-purple-300 mb-3">
+          Sua opinião importa
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">Feedback do <span class="gradient-text">CleanControl</span></h2>
+        <p class="text-slate-400">Já testou ou utiliza o aplicativo? Deixe sua avaliação, sugestão de melhoria ou elogio para nossa equipe.</p>
+      </div>
+
+      <div class="gradient-border rounded-2xl p-6 sm:p-8 shadow-xl">
+        <form id="feedback-form" class="space-y-5">
+          <div class="grid sm:grid-cols-2 gap-4 items-end">
+            <div>
+              <label for="fb-nome" class="block text-xs font-semibold text-slate-300 mb-1.5">Seu Nome ou Empresa *</label>
+              <input id="fb-nome" type="text" required placeholder="Ex: João - Clean Sofás" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Sua Nota *</label>
+              <div id="star-rating" class="flex items-center gap-1.5 h-[42px] px-3 rounded-xl bg-white/5 border border-white/10" role="radiogroup" aria-label="Avaliação em estrelas">
+                <button type="button" data-star="1" class="star-btn text-2xl text-amber-400 transition hover:scale-110">★</button>
+                <button type="button" data-star="2" class="star-btn text-2xl text-amber-400 transition hover:scale-110">★</button>
+                <button type="button" data-star="3" class="star-btn text-2xl text-amber-400 transition hover:scale-110">★</button>
+                <button type="button" data-star="4" class="star-btn text-2xl text-amber-400 transition hover:scale-110">★</button>
+                <button type="button" data-star="5" class="star-btn text-2xl text-amber-400 transition hover:scale-110">★</button>
+                <span id="star-label" class="ml-auto text-xs font-semibold text-slate-300">5/5</span>
+              </div>
+              <input id="fb-nota" type="hidden" value="5" />
+            </div>
+          </div>
+
+          <div>
+            <label for="fb-comentario" class="block text-xs font-semibold text-slate-300 mb-1.5">Seu Feedback *</label>
+            <textarea id="fb-comentario" rows="3" required placeholder="Conte o que mais gostou ou o que podemos melhorar no CleanControl..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition resize-none"></textarea>
+          </div>
+
+          <button id="fb-submit-btn" type="submit" class="w-full sm:w-auto px-8 py-3 rounded-xl font-bold bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white shadow-lg shadow-purple-500/20 transition">
+            Enviar Feedback
+          </button>
+        </form>
+        <div id="fb-status" class="hidden mt-4 p-3 rounded-xl text-sm text-center"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Área de Cadastro para Mais Informações -->
+  <section id="cadastro" class="py-24 border-t border-white/10 glow-bg">
+    <div class="max-w-xl mx-auto px-4 sm:px-6">
+      <div class="gradient-border rounded-2xl p-8 sm:p-10 shadow-2xl">
+        <div class="text-center mb-8">
+          <img src="./assets/logo-icognitron.jpg" alt="iCognitron" class="h-12 w-12 rounded-xl mx-auto mb-4 border border-purple-500/30" />
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Cadastro para <span class="gradient-text">mais informações</span></h2>
+          <p class="text-sm text-slate-400 mt-2">Preencha seus dados e receba mais informações sobre o <span class="font-extrabold gradient-text">CleanControl</span>.</p>
+        </div>
+
+        <form id="signup-form" class="space-y-4">
+          <div>
+            <label for="nome" class="block text-xs font-semibold text-slate-300 mb-1.5">Nome Completo *</label>
+            <input id="nome" name="nome" type="text" required placeholder="Seu nome" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="empresa" class="block text-xs font-semibold text-slate-300 mb-1.5">Nome da Empresa</label>
+              <input id="empresa" name="empresa" type="text" placeholder="Ex: Clean Estofados" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" />
+            </div>
+            <div>
+              <label for="whatsapp" class="block text-xs font-semibold text-slate-300 mb-1.5">WhatsApp *</label>
+              <input id="whatsapp" name="whatsapp" type="tel" required placeholder="(11) 99999-9999" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" />
+            </div>
+          </div>
+          <div>
+            <label for="email" class="block text-xs font-semibold text-slate-300 mb-1.5">E-mail *</label>
+            <input id="email" name="email" type="email" required placeholder="voce@empresa.com" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" />
+          </div>
+          <div>
+            <label for="mensagem" class="block text-xs font-semibold text-slate-300 mb-1.5">Mensagem ou Dúvida (opcional)</label>
+            <textarea id="mensagem" name="mensagem" rows="3" placeholder="Conte brevemente o que sua empresa precisa..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition resize-none"></textarea>
+          </div>
+          <button id="submit-btn" type="submit" class="w-full py-3.5 rounded-xl font-bold bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white shadow-lg shadow-purple-500/20 transition">
+            Enviar
+          </button>
+        </form>
+
+        <div id="auth-feedback" class="hidden mt-4 p-3 rounded-xl text-sm text-center"></div>
+
+        <!-- Atendimento Direto via WhatsApp -->
+        <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-center sm:text-left">
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Atendimento Imediato</p>
+            <p class="text-sm text-slate-300 mt-0.5">Fale direto com nossa equipe pelo WhatsApp <span class="font-semibold text-white whitespace-nowrap">(51) 98625-1953</span></p>
+          </div>
+          <a href="https://wa.me/5551986251953?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20CleanControl%20da%20iCognitron." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition shrink-0">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.328-5.141-4.531-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .578.016c.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.5.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.141.484.219.563.344.078.125.078.734-.172 1.438z"/></svg>
+            Chamar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 border-t border-white/10 text-center text-sm text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <img src="./assets/logo-icognitron.jpg" alt="iCognitron" class="h-6 w-6 rounded" />
+        <span class="font-bold text-slate-300">iCognitron</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
+        <a href="mailto:icognitron@gmail.com" class="hover:text-cyan-400 transition">icognitron@gmail.com</a>
+        <span>•</span>
+        <a href="https://wa.me/5551986251953" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition whitespace-nowrap">WhatsApp: (51) 98625-1953</a>
+      </div>
+      <p>© 2026 iCognitron — <span class="font-bold gradient-text">CleanControl</span>. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Botão Flutuante Profissional de WhatsApp -->
+  <a href="https://wa.me/5551986251953?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20CleanControl%20da%20iCognitron." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-slate-950 font-bold text-sm shadow-2xl shadow-emerald-500/30 transition transform hover:scale-105">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.328-5.141-4.531-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .578.016c.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.5.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.141.484.219.563.344.078.125.078.734-.172 1.438z"/></svg>
+    <span class="hidden sm:inline">Fale no WhatsApp</span>
+  </a>
+
+  <script src="./app.js"></script>
+</body>
+</html>
