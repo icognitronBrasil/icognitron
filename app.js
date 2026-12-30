@@ -191,7 +191,7 @@ signupForm.addEventListener("submit", async (e) => {
       showFeedback(`Obrigado, ${nome}! Seus dados foram enviados com sucesso para nossa equipe.`);
       signupForm.reset();
     } else {
-      showFeedback("Configure sua Access Key do Web3Forms em app.js para ativar o envio.", false);
+      showFeedback(result.message || "Não foi possível enviar no momento.", false);
     }
   } catch (err) {
     showFeedback("Erro de conexão ao enviar. Tente novamente em instantes.", false);
@@ -257,12 +257,12 @@ if (feedbackForm) {
           b.classList.remove("text-slate-600");
         });
       } else {
-        throw new Error("Chave não configurada");
+        throw new Error(result.message || "Erro no envio");
       }
     } catch (err) {
       fbStatus.classList.remove("hidden", "bg-emerald-500/15", "text-emerald-300", "border-emerald-500/30");
       fbStatus.classList.add("bg-rose-500/15", "text-rose-300", "border", "border-rose-500/30");
-      fbStatus.textContent = "Configure sua Access Key do Web3Forms em app.js para ativar o envio.";
+      fbStatus.textContent = err.message || "Não foi possível enviar o feedback no momento.";
     } finally {
       if (fbSubmitBtn) {
         fbSubmitBtn.disabled = false;
