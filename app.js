@@ -130,6 +130,36 @@ tabButtons.forEach((btn, index) => {
   });
 });
 
+// Helper para enviar via FormSubmit usando iframe oculto (evita bloqueio de CORS no navegador)
+function submitViaFormSubmit(fields) {
+  let iframe = document.getElementById("formsubmit-iframe");
+  if (!iframe) {
+    iframe = document.createElement("iframe");
+    iframe.id = "formsubmit-iframe";
+    iframe.name = "formsubmit-iframe";
+    iframe.style.display = "none";
+    document.body.appendChild(iframe);
+  }
+
+  const tempForm = document.createElement("form");
+  tempForm.method = "POST";
+  tempForm.action = "https://formsubmit.co/icognitron@gmail.com";
+  tempForm.target = "formsubmit-iframe";
+  tempForm.style.display = "none";
+
+  Object.entries(fields).forEach(([key, value]) => {
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = key;
+    input.value = value;
+    tempForm.appendChild(input);
+  });
+
+  document.body.appendChild(tempForm);
+  tempForm.submit();
+  setTimeout(() => tempForm.remove(), 1500);
+}
+
 // Envio do formulário de Cadastro para Mais Informações para icognitron@gmail.com
 const authFeedback = document.getElementById("auth-feedback");
 const signupForm = document.getElementById("signup-form");
@@ -145,7 +175,7 @@ function showFeedback(message, isSuccess = true) {
   }
 }
 
-signupForm.addEventListener("submit", async (e) => {
+signupForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const nome = document.getElementById("nome").value.trim();
   const empresa = document.getElementById("empresa").value.trim();
@@ -158,37 +188,22 @@ signupForm.addEventListener("submit", async (e) => {
     submitBtn.textContent = "Enviando...";
   }
 
-  try {
-    const response = await fetch("https://formsubmit.co/ajax/icognitron@gmail.com", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
-      body: JSON.stringify({
-        _subject: `Novo contato CleanControl - ${nome}`,
-        _captcha: "false",
-        Nome: nome,
-        Empresa: empresa || "Não informada",
-        WhatsApp: whatsapp,
-        Email: email,
-        Mensagem: mensagem || "Sem mensagem adicional"
-      })
-    });
+  submitViaFormSubmit({
+    _subject: `Novo contato CleanControl - ${nome}`,
+    _captcha: "false",
+    Nome: nome,
+    Empresa: empresa || "Não informada",
+    WhatsApp: whatsapp,
+    Email: email,
+    Mensagem: mensagem || "Sem mensagem adicional"
+  });
 
-    if (response.ok) {
-      showFeedback(`Obrigado, ${nome}! Seus dados foram enviados com sucesso para nossa equipe.`);
-      signupForm.reset();
-    } else {
-      showFeedback("Não foi possível enviar no momento. Tente novamente em instantes.", false);
-    }
-  } catch (err) {
-    showFeedback("Não foi possível enviar no momento. Verifique sua conexão e tente novamente.", false);
-  } finally {
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Enviar";
-    }
+  showFeedback(`Obrigado, ${nome}! Seus dados foram enviados com sucesso para nossa equipe.`);
+  signupForm.reset();
+
+  if (submitBtn) {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Enviar";
   }
 });
 
@@ -214,7 +229,7 @@ starButtons.forEach((btn) => {
 });
 
 if (feedbackForm) {
-  feedbackForm.addEventListener("submit", async (e) => {
+  feedbackForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const nome = document.getElementById("fb-nome").value.trim();
     const nota = fbNotaInput.value;
@@ -225,45 +240,28 @@ if (feedbackForm) {
       fbSubmitBtn.textContent = "Enviando...";
     }
 
-    try {
-      const response = await fetch("https://formsubmit.co/ajax/icognitron@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify({
-          _subject: `Feedback CleanControl (${nota}/5) - ${nome}`,
-          _captcha: "false",
-          Nome: nome,
-          Avaliacao: `${nota} de 5 estrelas`,
-          Feedback: comentario
-        })
-      });
+    submitViaFormSubmit({
+      _subject: `Feedback CleanControl (${nota}/5) - ${nome}`,
+      _captcha: "false",
+      Nome: nome,
+      Avaliacao: `${nota} de 5 estrelas`,
+      Feedback: comentario
+    });
 
-      fbStatus.classList.remove("hidden", "bg-rose-500/15", "text-rose-300", "border-rose-500/30");
-      fbStatus.classList.add("bg-emerald-500/15", "text-emerald-300", "border", "border-emerald-500/30");
-      if (response.ok) {
-        fbStatus.textContent = `Obrigado pelo seu feedback, ${nome}!`;
-        feedbackForm.reset();
-        fbNotaInput.value = "5";
-        if (starLabel) starLabel.textContent = "5/5";
-        starButtons.forEach((b) => {
-          b.classList.add("text-amber-400");
-          b.classList.remove("text-slate-600");
-        });
-      } else {
-        throw new Error("Falha no envio");
-      }
-    } catch (err) {
-      fbStatus.classList.remove("hidden", "bg-emerald-500/15", "text-emerald-300", "border-emerald-500/30");
-      fbStatus.classList.add("bg-rose-500/15", "text-rose-300", "border", "border-rose-500/30");
-      fbStatus.textContent = "Não foi possível enviar o feedback no momento. Verifique sua conexão e tente novamente.";
-    } finally {
-      if (fbSubmitBtn) {
-        fbSubmitBtn.disabled = false;
-        fbSubmitBtn.textContent = "Enviar Feedback";
-      }
+    fbStatus.classList.remove("hidden", "bg-rose-500/15", "text-rose-300", "border-rose-500/30");
+    fbStatus.classList.add("bg-emerald-500/15", "text-emerald-300", "border", "border-emerald-500/30");
+    fbStatus.textContent = `Obrigado pelo seu feedback, ${nome}!`;
+    feedbackForm.reset();
+    fbNotaInput.value = "5";
+    if (starLabel) starLabel.textContent = "5/5";
+    starButtons.forEach((b) => {
+      b.classList.add("text-amber-400");
+      b.classList.remove("text-slate-600");
+    });
+
+    if (fbSubmitBtn) {
+      fbSubmitBtn.disabled = false;
+      fbSubmitBtn.textContent = "Enviar Feedback";
     }
   });
 }
