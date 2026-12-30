@@ -130,34 +130,22 @@ tabButtons.forEach((btn, index) => {
   });
 });
 
-// Helper para enviar via FormSubmit usando iframe oculto (evita bloqueio de CORS no navegador)
-function submitViaFormSubmit(fields) {
-  let iframe = document.getElementById("formsubmit-iframe");
-  if (!iframe) {
-    iframe = document.createElement("iframe");
-    iframe.id = "formsubmit-iframe";
-    iframe.name = "formsubmit-iframe";
-    iframe.style.display = "none";
-    document.body.appendChild(iframe);
-  }
+// Cole aqui sua Access Key gratuita gerada em https://web3forms.com/ para icognitron@gmail.com
+const WEB3FORMS_ACCESS_KEY = "SUA_ACCESS_KEY_AQUI";
 
-  const tempForm = document.createElement("form");
-  tempForm.method = "POST";
-  tempForm.action = "https://formsubmit.co/icognitron@gmail.com";
-  tempForm.target = "formsubmit-iframe";
-  tempForm.style.display = "none";
-
-  Object.entries(fields).forEach(([key, value]) => {
-    const input = document.createElement("input");
-    input.type = "hidden";
-    input.name = key;
-    input.value = value;
-    tempForm.appendChild(input);
+async function sendToWeb3Forms(fields) {
+  const response = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    body: JSON.stringify({
+      access_key: WEB3FORMS_ACCESS_KEY,
+      ...fields
+    })
   });
-
-  document.body.appendChild(tempForm);
-  tempForm.submit();
-  setTimeout(() => tempForm.remove(), 1500);
+  return response.json();
 }
 
 // Envio do formulário de Cadastro para Mais Informações para icognitron@gmail.com
@@ -175,7 +163,7 @@ function showFeedback(message, isSuccess = true) {
   }
 }
 
-signupForm.addEventListener("submit", (e) => {
+signupForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const nome = document.getElementById("nome").value.trim();
   const empresa = document.getElementById("empresa").value.trim();
@@ -188,22 +176,30 @@ signupForm.addEventListener("submit", (e) => {
     submitBtn.textContent = "Enviando...";
   }
 
-  submitViaFormSubmit({
-    _subject: `Novo contato CleanControl - ${nome}`,
-    _captcha: "false",
-    Nome: nome,
-    Empresa: empresa || "Não informada",
-    WhatsApp: whatsapp,
-    Email: email,
-    Mensagem: mensagem || "Sem mensagem adicional"
-  });
+  try {
+    const result = await sendToWeb3Forms({
+      subject: `Novo contato CleanControl - ${nome}`,
+      from_name: "Site iCognitron",
+      Nome: nome,
+      Empresa: empresa || "Não informada",
+      WhatsApp: whatsapp,
+      Email: email,
+      Mensagem: mensagem || "Sem mensagem adicional"
+    });
 
-  showFeedback(`Obrigado, ${nome}! Seus dados foram enviados com sucesso para nossa equipe.`);
-  signupForm.reset();
-
-  if (submitBtn) {
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Enviar";
+    if (result.success) {
+      showFeedback(`Obrigado, ${nome}! Seus dados foram enviados com sucesso para nossa equipe.`);
+      signupForm.reset();
+    } else {
+      showFeedback("Configure sua Access Key do Web3Forms em app.js para ativar o envio.", false);
+    }
+  } catch (err) {
+    showFeedback("Erro de conexão ao enviar. Tente novamente em instantes.", false);
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Enviar";
+    }
   }
 });
 
@@ -229,7 +225,7 @@ starButtons.forEach((btn) => {
 });
 
 if (feedbackForm) {
-  feedbackForm.addEventListener("submit", (e) => {
+  feedbackForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const nome = document.getElementById("fb-nome").value.trim();
     const nota = fbNotaInput.value;
@@ -240,28 +236,38 @@ if (feedbackForm) {
       fbSubmitBtn.textContent = "Enviando...";
     }
 
-    submitViaFormSubmit({
-      _subject: `Feedback CleanControl (${nota}/5) - ${nome}`,
-      _captcha: "false",
-      Nome: nome,
-      Avaliacao: `${nota} de 5 estrelas`,
-      Feedback: comentario
-    });
+    try {
+      const result = await sendToWeb3Forms({
+        subject: `Feedback CleanControl (${nota}/5) - ${nome}`,
+        from_name: "Site iCognitron",
+        Nome: nome,
+        Avaliacao: `${nota} de 5 estrelas`,
+        Feedback: comentario
+      });
 
-    fbStatus.classList.remove("hidden", "bg-rose-500/15", "text-rose-300", "border-rose-500/30");
-    fbStatus.classList.add("bg-emerald-500/15", "text-emerald-300", "border", "border-emerald-500/30");
-    fbStatus.textContent = `Obrigado pelo seu feedback, ${nome}!`;
-    feedbackForm.reset();
-    fbNotaInput.value = "5";
-    if (starLabel) starLabel.textContent = "5/5";
-    starButtons.forEach((b) => {
-      b.classList.add("text-amber-400");
-      b.classList.remove("text-slate-600");
-    });
-
-    if (fbSubmitBtn) {
-      fbSubmitBtn.disabled = false;
-      fbSubmitBtn.textContent = "Enviar Feedback";
+      fbStatus.classList.remove("hidden", "bg-rose-500/15", "text-rose-300", "border-rose-500/30");
+      fbStatus.classList.add("bg-emerald-500/15", "text-emerald-300", "border", "border-emerald-500/30");
+      if (result.success) {
+        fbStatus.textContent = `Obrigado pelo seu feedback, ${nome}!`;
+        feedbackForm.reset();
+        fbNotaInput.value = "5";
+        if (starLabel) starLabel.textContent = "5/5";
+        starButtons.forEach((b) => {
+          b.classList.add("text-amber-400");
+          b.classList.remove("text-slate-600");
+        });
+      } else {
+        throw new Error("Chave não configurada");
+      }
+    } catch (err) {
+      fbStatus.classList.remove("hidden", "bg-emerald-500/15", "text-emerald-300", "border-emerald-500/30");
+      fbStatus.classList.add("bg-rose-500/15", "text-rose-300", "border", "border-rose-500/30");
+      fbStatus.textContent = "Configure sua Access Key do Web3Forms em app.js para ativar o envio.";
+    } finally {
+      if (fbSubmitBtn) {
+        fbSubmitBtn.disabled = false;
+        fbSubmitBtn.textContent = "Enviar Feedback";
+      }
     }
   });
 }
