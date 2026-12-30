@@ -131,7 +131,7 @@ tabButtons.forEach((btn, index) => {
 });
 
 // Cole aqui sua Access Key gratuita gerada em https://web3forms.com/ para icognitron@gmail.com
-const WEB3FORMS_ACCESS_KEY = "SUA_ACCESS_KEY_AQUI";
+const WEB3FORMS_ACCESS_KEY = "779daa8b-6536-4e51-a2b6-856ebfc38c2c";
 
 async function sendToWeb3Forms(fields) {
   const response = await fetch("https://api.web3forms.com/submit", {
